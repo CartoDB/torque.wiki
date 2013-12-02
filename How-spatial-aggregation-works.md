@@ -28,7 +28,7 @@ and this would render the point with different color depending on the number of 
 
 ## Can I use strings with torque?
 
-In general you can't do:
+In general you can **not** do:
 ```css
 [column = 'mytext'] { marker-fill: red; }
 ```
@@ -36,6 +36,7 @@ In general you can't do:
 Because of two things:
   - cluster does not contain values for all the columns, you can only use ``value`` variable
   - you would need to use an aggregation function for strings
+
 
 
 
