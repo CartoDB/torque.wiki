@@ -37,6 +37,31 @@ Because of two things:
   - cluster does not contain values for all the columns, you can only use ``value`` variable
   - you would need to use an aggregation function for strings
 
+So, how could I use strings column with torque?
+
+Imagine you have a string column (``team``) with two values, "team A" and "team B" and you want to render "team A" points with red and "team B" with blue, you could do:
+
+```
+torqueLayer.setSQL("select *, (CASE WHEN team='team A' THEN 1 ELSE 2 END) as team_n from table");
+```
+
+with this css
+
+```css
+Map {
+ ...
+ '-torque-aggregation-function: "avg(team_n)";
+ ...
+}
+
+#layer {
+...
+  marker-fill: #FF0000;
+  // avg of 1 and 2
+  [value > 1.5] { marker-fill: #0000FF; }
+...
+}
+            
 
 
 
