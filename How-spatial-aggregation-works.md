@@ -50,7 +50,7 @@ with this css
 ```css
 Map {
  ...
- '-torque-aggregation-function: "avg(team_n)";
+ '-torque-aggregation-function: "round(avg(team_n))";
  ...
 }
 
