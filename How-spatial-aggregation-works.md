@@ -1,4 +1,4 @@
-When the Torque library renders, points it does not render exactly the same points you have in the database; instead it aggregates the points in clusters in order to speed up rendering and data transfer.
+When the Torque library renders points, it does not render exactly the same points you have in the database; instead it aggregates the points in clusters in order to speed up rendering and data transfer.
 
 So imagine you have this CartoCSS:
 
