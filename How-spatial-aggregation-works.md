@@ -37,29 +37,29 @@ There are two reasons for this limitation:
   - cluster does not contain values for all the columns, you can only use ``value`` variable
   - you would need to use an aggregation function for strings
 
-So, how could I use strings column with Torque?
+So how could I use strings column with Torque?
 
-Imagine you have a string column (``team``) with two values, "team A" and "team B" and you want to render "team A" points with red and "team B" with blue, you could do:
+Imagine you have a string column (`team`) with two values, "team A" and "team B", and you want to color "team A" points to be red and "team B" to be blue, you could add a new column on the fly:
 
 ```
 torqueLayer.setSQL("select *, (CASE WHEN team='team A' THEN 1 ELSE 2 END) as team_n from table");
 ```
 
-with this css
+and then apply this CartoCSS:
 
 ```css
 Map {
- ...
- '-torque-aggregation-function: "round(avg(team_n))";
- ...
+  ...
+  -torque-aggregation-function: "round(avg(team_n))";
+  ...
 }
 
 #layer {
-...
+  ...
   marker-fill: #FF0000;
   // avg of 1 and 2
   [value > 1.5] { marker-fill: #0000FF; }
-...
+  ...
 }
 ```      
 
